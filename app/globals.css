@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm paper palette */
+  --color-paper: #f4f1ea;
+  --color-paper-soft: #ece6da;
+  --color-ink: #17140d;
+  --color-ink-soft: #6b6354;
+  --color-line: #ddd5c5;
+
+  /* Confident cobalt accent */
+  --color-accent: #2438ff;
+  --color-accent-strong: #1a2cf0;
+  --color-accent-soft: #e7e9ff;
+
+  /* Type — editorial serif display + grotesque body + technical mono */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(180deg, #f6f3ec 0%, #efe8db 100%);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Atmospheric decoration — soft accent + warm glows behind everything */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.bg-decor::before {
+  content: "";
+  position: absolute;
+  top: -22%;
+  left: 50%;
+  width: 64rem;
+  height: 42rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(36, 56, 255, 0.12), transparent 72%);
+  filter: blur(8px);
+}
+.bg-decor::after {
+  content: "";
+  position: absolute;
+  bottom: -28%;
+  right: -10%;
+  width: 48rem;
+  height: 36rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(220, 150, 60, 0.12), transparent 70%);
+  filter: blur(8px);
+}
+
+/* Fine grain overlay for tactile texture */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Entrance animation */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Components ─────────────────────────────────────────── */
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 0.95rem 1.7rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 14px 30px -12px rgba(36, 56, 255, 0.7);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s,
+    background 0.2s;
+}
+.download-btn:hover {
+  transform: translateY(-2px);
+  background: var(--color-accent-strong);
+  box-shadow: 0 22px 44px -14px rgba(36, 56, 255, 0.8);
+}
+.download-btn:active {
+  transform: translateY(0);
+}
+.download-btn svg {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.download-btn:hover svg {
+  transform: translateY(3px);
+}
